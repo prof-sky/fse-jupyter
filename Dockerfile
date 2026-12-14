@@ -17,7 +17,7 @@ USER root
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       build-essential cmake ninja-build gdb valgrind \
-      curl unzip less tree sqlite3 \
+      curl unzip less tree sqlite3 graphviz redis-server \
  && rm -rf /var/lib/apt/lists/*
 
 # Bun (JavaScript-Laufzeit) und OpenCode (Coding-Agent) systemweit;
@@ -27,7 +27,8 @@ RUN curl -fsSL https://bun.sh/install | HOME=/root BUN_INSTALL=/usr/local bash -
  && cp --dereference /usr/local/bin/opencode /tmp/opencode-bin \
  && rm -rf /tmp/bun-cache /tmp/opencode /usr/local/install /usr/local/bin/opencode \
  && mv /tmp/opencode-bin /usr/local/bin/opencode \
- && bun --version && opencode --version
+ && ln -s bun /usr/local/bin/node \
+ && bun --version && node -e "console.log(process.version)" && opencode --version
 
 # VS Code im Browser (code-server); Erweiterungen systemweit, weil das
 # Home-Verzeichnis in bwJupyter beim Start durch das persistente Volume ersetzt wird

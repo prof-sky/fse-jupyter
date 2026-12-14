@@ -31,3 +31,5 @@ jupyter-server-proxy
 jupyter-vscode-proxy
 # Git-Oberfläche in JupyterLab
 jupyterlab-git
+ipywidgets
+uv
