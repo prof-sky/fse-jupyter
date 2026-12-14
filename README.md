@@ -65,6 +65,7 @@ bwJupyter, Testprofil „FSE Kurs-Image (Test)“ mit `ghcr.io/prof-sky/fse-jupy
 - bun, opencode, code-server, g++ im Pfad; grpc, fastapi, numpy importierbar
 - Kachel „VS Code“ öffnet code-server mit Python-Erweiterung
 - Notebook `Program_2/Aufgabe3/grpc_demo.ipynb` läuft durch (Ergebnis 10)
+- 2027.3: Kacheln „C++20“ und „C++23“ im Launcher, C++-Notebook läuft; node (über Bun), uv, dot, redis-server, ipywidgets vorhanden
 
 ## Offene Punkte
 
