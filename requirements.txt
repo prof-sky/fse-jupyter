@@ -1,0 +1,33 @@
+# Program_2: gRPC, nanobind/pybind11
+grpcio
+grpcio-tools
+nanobind
+pybind11
+
+# Arch, Quality: Web, HTTP, Tests, statische Analyse
+fastapi[standard]
+flask
+httpx
+requests
+pydantic
+redis
+pytest
+coverage
+ruff
+mypy
+pydeps
+
+# Grundausstattung für Notebooks (in minimal-notebook nicht enthalten)
+numpy
+pandas
+matplotlib
+
+# LLM-Übungen: nur der Tokenizer; PyTorch und transformers (über 1 GB)
+# installiert die Attention-Übung bei Bedarf selbst
+tiktoken
+
+# VS Code als Kachel im JupyterLab-Launcher (startet code-server)
+jupyter-server-proxy
+jupyter-vscode-proxy
+# Git-Oberfläche in JupyterLab
+jupyterlab-git

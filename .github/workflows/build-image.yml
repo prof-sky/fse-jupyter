@@ -1,0 +1,32 @@
+# Baut das Kurs-Image bei einem Tag image-* (z. B. image-2027.1).
+name: Kurs-Image bauen
+
+on:
+  push:
+    tags: ["image-*"]          # z. B. image-2027.1 -> ghcr.io/prof-sky/fse-jupyter:2027.1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Version aus dem Tag
+        id: v
+        run: echo "tag=${GITHUB_REF_NAME#image-}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/prof-sky/fse-jupyter:${{ steps.v.outputs.tag }}
+            ghcr.io/prof-sky/fse-jupyter:latest
