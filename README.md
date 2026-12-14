@@ -9,6 +9,7 @@ müssen dann nichts mehr installieren.
 |---|---|
 | Basis | `quay.io/jupyter/scipy-notebook`: Python, Jupyter, Git, NumPy, pandas, Matplotlib |
 | C/C++ | gcc/g++, make, cmake, ninja, gdb, valgrind |
+| C++-Notebooks | xeus-cpp, Kernel „C++20“ und „C++23“ (clang-repl) |
 | JavaScript | Bun |
 | KI-Agent | OpenCode (Schlüssel bleibt pro Person: `opencode auth login`) |
 | Editor | VS Code im Browser (code-server) als Kachel „VS Code“ im Launcher, mit Erweiterungen für Python, Jupyter, C++ (clangd) und Bun |
@@ -49,7 +50,7 @@ ghcr.io/prof-sky/fse-jupyter:2027.1
 
 ## Teststand (2026-12-14)
 
-Lokal: Image 5,15 GB (unkomprimiert), Basis minimal-notebook, ohne PyTorch.
+Lokal: Image 6,23 GB (unkomprimiert, davon 1,1 GB xeus-cpp), Basis minimal-notebook, ohne PyTorch.
 Läuft als `jovyan`; Git 2.53, g++ 15.2, CMake 4.2, Bun 1.4.5, OpenCode 1.19.6,
 code-server 4.106.3, Python 3.14.
 

@@ -47,3 +47,9 @@ RUN export HOME=/root \
 USER ${NB_UID}
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+# C++-Notebooks über xeus-cpp (clang-repl); nur die Kernel C++20 und C++23 im Launcher
+RUN mamba install -y -q -c conda-forge xeus-cpp \
+ && mamba clean -afy \
+ && cd /opt/conda/share/jupyter/kernels \
+ && rm -rf xc11 xc17 xc23 xc23-omp xcpp17 xcpp23-omp
