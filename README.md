@@ -31,16 +31,13 @@ docker run --rm -p 8888:8888 fse-jupyter:test   # JupyterLab unter http://127.0.
 
 ## Veröffentlichen
 
-Ein Tag `image-<version>` startet den Workflow `.github/workflows/build-image.yml`,
-der das Image baut und als `ghcr.io/prof-sky/fse-jupyter:<version>` ablegt:
+Das Image muss öffentlich abrufbar sein, z. B. in der GitHub Container Registry.
+Die Vorlage `build-image.yml` gehört nach `.github/workflows/` im Repository
+`prof-sky/FSE` und baut bei jeder Änderung in diesem Ordner sowie bei einem Tag
+`image-*`. Danach das Paket auf GitHub einmalig auf **public** stellen.
 
-```bash
-git tag image-2027.1 && git push origin image-2027.1
-```
-
-Das Paket auf GitHub einmalig auf **public** stellen. Immer mit fester Versionsnummer
-arbeiten (`:2027.1`, `:2027.2` …): bwJupyter zieht mit „IfNotPresent“ ein bereits
-vorhandenes `latest` nicht neu.
+Immer mit fester Versionsnummer veröffentlichen (`:2027.1`, `:2027.2` …), nicht nur
+`latest`: bwJupyter zieht mit „IfNotPresent“ ein bereits vorhandenes `latest` nicht neu.
 
 ## In bwJupyter verwenden
 
@@ -50,19 +47,23 @@ Beim Starten „Provide a custom Docker image“ wählen und eintragen:
 ghcr.io/prof-sky/fse-jupyter:2027.1
 ```
 
-## Stand des lokalen Tests (2026-12-14)
+## Teststand (2026-12-14)
 
-- Bau erfolgreich, Image lokal 11,3 GB (unkomprimiert; davon viel PyTorch und Basis-Image)
-- Läuft als `jovyan`; Git 2.53, g++ 15.2, CMake 4.2, Bun 1.4.5, OpenCode 1.19.6,
-  code-server 4.106.3, Python 3.14, PyTorch 2.15 (CPU)
-- JupyterLab startet, die Kachel „VS Code“ ist registriert, VS Code öffnet sich
-  hinter dem Proxy und nutzt die Erweiterungen aus `/opt/code-server/extensions`
-- Git-Oberfläche (jupyterlab-git) aktiv
+Lokal: Image 5,15 GB (unkomprimiert), Basis minimal-notebook, ohne PyTorch.
+Läuft als `jovyan`; Git 2.53, g++ 15.2, CMake 4.2, Bun 1.4.5, OpenCode 1.19.6,
+code-server 4.106.3, Python 3.14.
+
+bwJupyter, Testprofil „FSE Test (Image 2027.1)“ mit `ghcr.io/prof-sky/fse-jupyter:2027.1`:
+
+- Image öffentlich abrufbar, ohne Pull-Secret
+- Erster Start etwa 1,5 Minuten (Image wird auf den Knoten geladen)
+- Mit „Mount personal home directory“ bleibt `~/work` samt FSE-Klon erhalten
+- bun, opencode, code-server, g++ im Pfad; grpc, fastapi, numpy importierbar
+- Kachel „VS Code“ öffnet code-server mit Python-Erweiterung
+- Notebook `Program_2/Aufgabe3/grpc_demo.ipynb` läuft durch (Ergebnis 10)
 
 ## Offene Punkte
 
-- Bleibt `~/work` beim Wechsel auf ein eigenes Image erhalten?
-- Wie lange dauert der erste Start, solange das Image nicht auf dem Knoten liegt?
 - `BASE_TAG` und `OPENCODE_VERSION` fest eintragen (getestet: OpenCode 1.19.6).
-- Python 3.14 im Basis-Image: prüfen, ob alle Übungen damit laufen (bisher 3.13 in bwJupyter).
-- Größe: Ohne PyTorch und transformers wäre das Image deutlich kleiner; die LLM-Übung könnte sie bei Bedarf selbst installieren.
+- Das gRPC-Notebook installiert Bun noch selbst nach `~/.bun`; mit dem Image unnötig.
+- Enddatum des Testprofils lässt sich nicht unter 31.03.2028 setzen (Formular übernimmt es nicht).
